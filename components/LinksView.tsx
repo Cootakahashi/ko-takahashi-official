@@ -9,6 +9,7 @@ import {
   Newspaper, ScrollText, Image, BookOpen, Terminal
 } from 'lucide-react';
 import { socialLinks, companyLinks, SITE_URL } from '../config';
+import { COMPANY_ID, personSameAs } from '../lib/entityGraph';
 import type { SocialLink } from '../types';
 
 interface LinksViewProps {
@@ -65,10 +66,9 @@ const linksPageSchema = {
     "@id": `${SITE_URL}/#person`,
     "name": "高橋 高",
     "alternateName": ["Ko Takahashi", "Takahashi Ko"],
-    "sameAs": [
-      ...socialLinks.map(l => l.url),
-      ...companyLinks.map(l => l.url),
-    ]
+    // 本人のプロフィールだけ。会社は worksFor で結ぶ。
+    "sameAs": personSameAs(),
+    "worksFor": { "@id": COMPANY_ID }
   }
 };
 
