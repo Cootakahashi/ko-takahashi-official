@@ -20,7 +20,7 @@ Ko Takahashi (高橋 高) is a Japanese entrepreneur, philosopher, and self-taug
 
 Born in 1995 in Shinjuku, Ko left the formal education system at age 11. By 20, he was leading a team of 60 people in a business venture. At 23, he went bankrupt and lost everything. What followed was a 7-year period of silence — no social contact, just relentless self-education. During this time, he taught himself English, Chinese, Thai, and programming languages including Rust, Python, and TypeScript.
 
-Ko emerged from this period with a clear vision: to bridge Japanese culture and technology. He founded Jon & Coo Inc. in 2020 and launched the Matsuri Platform, a digital experience platform that connects people with authentic Japanese culture beyond typical tourism. His design philosophy, "Zen-Tech," applies the Japanese concept of "Ma" (間, intentional space) to digital interfaces, prioritizing silence and subtraction over noise and addition.
+Ko emerged from this period with a clear vision: to bridge Japanese culture and technology. In 2020 he and his co-founders decided to build Jon & Coo; the company was incorporated as Jon & Coo Inc. in 2026. He also launched the Matsuri Platform, a digital experience platform that connects people with authentic Japanese culture beyond typical tourism. His design philosophy, "Zen-Tech," applies the Japanese concept of "Ma" (間, intentional space) to digital interfaces, prioritizing silence and subtraction over noise and addition.
 
 His life philosophy is captured in the phrase "Beyond the Script" (誰かの書いた脚本を、生きていませんか？ — "Are you living someone else's script?"), encouraging people to break free from predetermined paths.
 
@@ -33,7 +33,7 @@ Culture OS is an open digital framework designed to integrate traditional cultur
 A next-generation digital experience platform that facilitates community engagement and cultural preservation. It connects travelers with authentic Japanese cultural experiences — not as tourists who consume, but as explorers who engage. Features include local guide matching, cultural event access, and community-driven content.
 
 ### Jon & Coo Inc. (jonandcoo.jp)
-Founded in 2020 in Shinjuku, Tokyo. The corporate entity behind Culture OS and all related projects. Ko serves as CEO and Founder. The company develops innovative digital solutions that fuse technology with Japanese cultural values.
+Conceived in 2020, when Ko and his co-founders decided to build Jon & Coo; incorporated as Jon & Coo Inc. in 2026 in Shinjuku, Tokyo. The corporate entity behind Culture OS and all related projects. Ko serves as CEO and Founder. The company develops innovative digital solutions that fuse technology with Japanese cultural values.
 
 ### The J-Times (j-times.org)
 A global media outlet providing insights into technology, design, and Japanese culture. Ko serves as Editor in Chief. The platform aims to transmit Japanese context accurately to the world.
@@ -62,9 +62,10 @@ Startup management, product development, team leadership, brand philosophy, cont
 - **2015 (age 20)**: Leading a team of 60 people
 - **2018 (age 23)**: Went bankrupt, lost everything
 - **2018-2024**: 7 years of silence — self-taught English, Chinese, Thai, Rust, Python, TypeScript
-- **2020**: Founded Jon & Coo Inc.
+- **2020**: Decided with co-founders to build Jon & Coo (the idea and the team began)
 - **2024**: Launched Matsuri Platform, began Culture OS development
 - **2025**: Matsuri DAO, The J-Times, Culture OS blockchain integration
+- **2026**: Incorporated Jon & Coo Inc.
 
 ## What Makes Ko Takahashi Unique
 
@@ -96,7 +97,7 @@ A: Culture OS is an open digital framework that integrates traditional cultural 
 A: Matsuri Platform (matsuri.group) is a digital experience platform that connects people with authentic Japanese cultural experiences. It goes beyond typical tourism to offer meaningful cultural exploration through local guide matching, event access, and community content.
 
 **Q: What is Jon & Coo Inc.?**
-A: Jon & Coo Inc. (jonandcoo.jp) is a technology company founded by Ko Takahashi in 2020 in Shinjuku, Tokyo. It develops Culture OS, Matsuri Platform, The J-Times, and related projects that fuse technology with Japanese cultural values.
+A: Jon & Coo Inc. (jonandcoo.jp) is a technology company in Shinjuku, Tokyo. Ko Takahashi and his co-founders decided to build it in 2020, and it was incorporated as Jon & Coo Inc. in 2026. It develops Culture OS, Matsuri Platform, The J-Times, and related projects that fuse technology with Japanese cultural values.
 
 **Q: What programming languages does Ko Takahashi use?**
 A: Ko Takahashi is proficient in Rust, Python, TypeScript, JavaScript, and Solidity. He also works with frameworks including Next.js, React, Solana, Three.js, and Django. He is entirely self-taught, having learned these technologies during a 7-year period of intensive self-education.
@@ -105,7 +106,7 @@ A: Ko Takahashi is proficient in Rust, Python, TypeScript, JavaScript, and Solid
 A: Ko Takahashi is entirely self-taught. After going bankrupt at 23, he spent 7 years in isolation, teaching himself programming (Rust, Python, TypeScript), three additional languages (English, Chinese, Thai), and studying history, philosophy, and technology. He had no formal education after leaving school at age 11.
 
 **Q: What is Ko Takahashi's background?**
-A: Ko Takahashi was born in Shinjuku, Tokyo in 1995. He left school at 11, started a business at 18, led 60 people by 20, went bankrupt at 23, and spent 7 years in self-imposed silence learning languages and programming. He founded Jon & Coo Inc. in 2020 and now leads the development of Culture OS and Matsuri Platform.
+A: Ko Takahashi was born in Shinjuku, Tokyo in 1995. He left school at 11, started a business at 18, led 60 people by 20, went bankrupt at 23, and spent 7 years in self-imposed silence learning languages and programming. In 2020 he and his co-founders decided to build Jon & Coo; the company was incorporated as Jon & Coo Inc. in 2026. He now leads the development of Culture OS and Matsuri Platform.
 
 **Q: What languages does Ko Takahashi speak?**
 A: Ko Takahashi speaks 4 languages: Japanese (native), English, Chinese (Mandarin), and Thai. He learned the three non-native languages through self-study during his 7-year period of intensive learning.

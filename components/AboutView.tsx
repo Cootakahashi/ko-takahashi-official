@@ -31,10 +31,11 @@ const content = {
           { year: '2015', text: '20歳で60人のチームを率いる事業を展開' },
           { year: '2018', text: '23歳で破産。全てを失う。7年間の沈黙期間に突入' },
           { year: '2019', text: '北海道へ。英語の独学を開始。タイ・欧州へ渡航' },
-          { year: '2020', text: 'Jon & Coo Inc. 設立' },
+          { year: '2020', text: '仲間と「Jon & Coo をつくろう」と決め、構想を始める（結成）' },
           { year: '2021', text: 'プログラミング独学開始（Rust, Python, TypeScript）' },
           { year: '2024', text: 'Matsuri Platform ローンチ。Culture OS開発開始' },
           { year: '2025', text: 'Matsuri DAO、The J-Times、ブロックチェーン統合' },
+          { year: '2026', text: 'Jon & Coo Inc. を設立' },
         ]
       },
       skills: {
@@ -83,10 +84,11 @@ const content = {
           { year: '2015', text: 'Led a team of 60 people by age 20' },
           { year: '2018', text: 'Went bankrupt at 23. Lost everything. 7 years of silence began' },
           { year: '2019', text: 'Fled to Hokkaido. Self-taught English. Traveled to Thailand & Europe' },
-          { year: '2020', text: 'Founded Jon & Coo Inc.' },
+          { year: '2020', text: 'Decided with co-founders to build Jon & Coo — the idea and the team began' },
           { year: '2021', text: 'Self-taught programming (Rust, Python, TypeScript)' },
           { year: '2024', text: 'Launched Matsuri Platform. Began Culture OS development' },
           { year: '2025', text: 'Matsuri DAO, The J-Times, blockchain integration' },
+          { year: '2026', text: 'Incorporated Jon & Coo Inc.' },
         ]
       },
       skills: {
