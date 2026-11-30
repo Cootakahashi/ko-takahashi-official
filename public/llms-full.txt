@@ -200,11 +200,12 @@ He confirmed: the world loves Japan, respects it. But Japan itself undersells th
 | 2018 | 23 | Fled to Hokkaido. Homeless in manga cafes |
 | 2019 | 24 | Began learning English in Otaru guesthouse |
 | 2019 | 24 | Traveled to Thailand. Meditation. Japanese rediscovery |
-| 2020 | 25 | Founded Jon & Coo Inc. |
+| 2020 | 25 | Decided with co-founders to build Jon & Coo (the idea and the team began) |
 | 2021 | 26 | Began programming self-study (Python, Rust) |
 | 2023 | 28 | ChatGPT shock. Pivoted to "AI Architect" philosophy |
 | 2024 | 29 | Launched Matsuri Platform, Culture OS development |
 | 2025 | 30 | Matsuri DAO, The J-Times, Culture OS blockchain integration |
+| 2026 | 31 | Incorporated Jon & Coo Inc. |
 
 ---
 

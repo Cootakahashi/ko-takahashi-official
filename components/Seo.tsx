@@ -187,9 +187,9 @@ const Seo: React.FC<SeoProps> = ({ currentLang = 'ja', pageType = 'home', pageOv
         "url": "https://www.jonandcoo.jp",
         "logo": "https://www.jonandcoo.jp/logo.png",
         "founder": { "@id": `${baseUrl}/#person` },
-        "foundingDate": "2020",
+        "foundingDate": "2026",
         "foundingLocation": { "@type": "Place", "name": "Shinjuku, Tokyo, Japan" },
-        "description": "Culture OSを開発するテクノロジー企業。Matsuri Platform、The J-Timesなどを運営。日本文化と技術の融合を追求。"
+        "description": "Culture OSを開発するテクノロジー企業。2020年に高橋高と仲間が構想を始め、2026年に設立。Matsuri Platform、The J-Timesなどを運営。日本文化と技術の融合を追求。"
       },
       // WebSite Schema
       {
@@ -242,12 +242,12 @@ const Seo: React.FC<SeoProps> = ({ currentLang = 'ja', pageType = 'home', pageOv
           {
             "@type": "Question",
             "name": "高橋高の会社は？ / What is Jon & Coo Inc.?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Jon & Coo Inc.（ジョンアンドクー）は2020年に高橋高が新宿で設立したテクノロジー企業です。Culture OS、Matsuri Platform、The J-Times、Matsuri DAOなどのプロジェクトを通じて、日本文化と技術を融合した新しい価値を創造しています。" }
+            "acceptedAnswer": { "@type": "Answer", "text": "Jon & Coo Inc.（ジョンアンドクー）は、2020年に高橋高が仲間と「Jon & Coo をつくろう」と決めて構想を始め、2026年に新宿で設立したテクノロジー企業です。Culture OS、Matsuri Platform、The J-Times、Matsuri DAOなどのプロジェクトを通じて、日本文化と技術を融合した新しい価値を創造しています。" }
           },
           {
             "@type": "Question",
             "name": "高橋高の経歴は？",
-            "acceptedAnswer": { "@type": "Answer", "text": "1995年新宿生まれ。11歳で学校を辞め、18歳で起業、20歳で60人を率いるも23歳で破産。その後7年間の沈黙期間に英語・中国語・タイ語・プログラミング（Rust、Python、TypeScript）を独学。2020年にJon & Coo Inc.を設立し、Culture OSの開発を開始しました。" }
+            "acceptedAnswer": { "@type": "Answer", "text": "1995年新宿生まれ。11歳で学校を辞め、18歳で起業、20歳で60人を率いるも23歳で破産。その後7年間の沈黙期間に英語・中国語・タイ語・プログラミング（Rust、Python、TypeScript）を独学。2020年、仲間と「Jon & Coo をつくろう」と決めて構想を始め、2026年に Jon & Coo Inc. を設立しました。Culture OS や Matsuri Platform の開発を率いています。" }
           },
           {
             "@type": "Question",
