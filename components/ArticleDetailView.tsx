@@ -1,4 +1,5 @@
 import { SITE_URL } from '../config';
+import { COMPANY_ID } from '../lib/entityGraph';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion, Variants } from 'framer-motion';
@@ -39,7 +40,7 @@ const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({ post, meta, onBac
     },
     "publisher": {
       "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
+      "@id": COMPANY_ID,
       "name": "Jon & Coo Inc."
     },
     "datePublished": dateISO,

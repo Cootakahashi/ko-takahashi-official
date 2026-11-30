@@ -1,6 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { siteMetadata, socialLinks, companyLinks, SITE_URL } from '../config';
+import { siteMetadata, SITE_URL } from '../config';
+import { PERSON_ID, COMPANY_ID, companyNode, matsuriNode, personSameAs } from '../lib/entityGraph';
 import { langsFor, urlFor } from '../lib/siteMeta.mjs';
 import { LanguageCode, getTranslation } from '../i18n';
 
@@ -132,12 +133,12 @@ const Seo: React.FC<SeoProps> = ({ currentLang = 'ja', pageType = 'home', pageOv
       // Person Schema
       {
         "@type": "Person",
-        "@id": `${baseUrl}/#person`,
+        "@id": PERSON_ID,
         "name": "高橋 高",
         "givenName": "高",
         "familyName": "高橋",
         "alternateName": ["Ko Takahashi", "高橋高", "Takahashi Ko", "こうたかはし"],
-        "description": "新宿拠点の起業家・哲学者。Jon & Coo Inc. CEOとしてCulture OS、Matsuri Platformを開発。11歳で学校を辞め、23歳で破産後、7年間の独学でプログラミングと4ヶ国語を習得。技術と日本文化の融合を追求。",
+        "description": "新宿拠点の起業家・哲学者。Jon & Coo Inc. CEO。日本の祭り・文化体験のプラットフォーム Matsuri（matsuri.group）の創業者。Culture OSを開発。11歳で学校を辞め、23歳で破産後、7年間の独学でプログラミングと4ヶ国語を習得。技術と日本文化の融合を追求。",
         "url": baseUrl,
         "image": {
           "@type": "ImageObject",
@@ -148,7 +149,7 @@ const Seo: React.FC<SeoProps> = ({ currentLang = 'ja', pageType = 'home', pageOv
         "birthDate": "1995-06-01",
         "birthPlace": { "@type": "Place", "name": "Shinjuku, Tokyo, Japan" },
         "jobTitle": ["CEO", "Founder", "Software Engineer", "Entrepreneur", "Philosopher"],
-        "worksFor": { "@id": `${baseUrl}/#organization` },
+        "worksFor": { "@id": COMPANY_ID },
         "workLocation": {
           "@type": "Place",
           "name": "Shinjuku, Tokyo",
@@ -164,7 +165,8 @@ const Seo: React.FC<SeoProps> = ({ currentLang = 'ja', pageType = 'home', pageOv
           "Rust", "Python", "TypeScript", "JavaScript", "Solidity",
           "Next.js", "React", "Solana", "Three.js", "Django",
           "ブロックチェーン", "スタートアップ経営", "起業",
-          "日本文化", "Culture OS", "Matsuri Platform", "Zen-Tech デザイン"
+          "日本文化", "日本の祭り", "Japanese festivals (matsuri)", "文化体験",
+          "Culture OS", "Matsuri Platform", "Zen-Tech デザイン"
         ],
         "knowsLanguage": [
           { "@type": "Language", "name": "Japanese", "alternateName": "日本語" },
@@ -172,25 +174,13 @@ const Seo: React.FC<SeoProps> = ({ currentLang = 'ja', pageType = 'home', pageOv
           { "@type": "Language", "name": "Chinese", "alternateName": "中国語" },
           { "@type": "Language", "name": "Thai", "alternateName": "タイ語" }
         ],
-        "sameAs": [
-          ...socialLinks.map(link => link.url),
-          ...companyLinks.map(link => link.url)
-        ],
+        // 本人のプロフィールだけ。会社のサイトは worksFor / Organization.founder で結ぶ（人の別名ではないため）。
+        "sameAs": personSameAs(),
         "nationality": { "@type": "Country", "name": "Japan" }
       },
-      // Organization Schema
-      {
-        "@type": "Organization",
-        "@id": `${baseUrl}/#organization`,
-        "name": "Jon & Coo Inc.",
-        "alternateName": ["Jon and Coo", "ジョンアンドクー"],
-        "url": "https://www.jonandcoo.jp",
-        "logo": "https://www.jonandcoo.jp/logo.png",
-        "founder": { "@id": `${baseUrl}/#person` },
-        "foundingDate": "2026",
-        "foundingLocation": { "@type": "Place", "name": "Shinjuku, Tokyo, Japan" },
-        "description": "Culture OSを開発するテクノロジー企業。2020年に高橋高と仲間が構想を始め、2026年に設立。Matsuri Platform、The J-Timesなどを運営。日本文化と技術の融合を追求。"
-      },
+      // Organization Schema — Jon & Coo Inc. と Matsuri。@id は会社サイトと共通（lib/entityGraph.ts）
+      companyNode(),
+      matsuriNode(),
       // WebSite Schema
       {
         "@type": "WebSite",
@@ -198,14 +188,14 @@ const Seo: React.FC<SeoProps> = ({ currentLang = 'ja', pageType = 'home', pageOv
         "url": baseUrl,
         "name": "高橋高 (Ko Takahashi) - Official Portfolio",
         "description": description,
-        "publisher": { "@id": `${baseUrl}/#person` },
+        "publisher": { "@id": PERSON_ID },
         "inLanguage": ["ja", "en", "zh", "ko", "th"]
       },
       // ProfilePage Schema
       {
         "@type": "ProfilePage",
         "@id": `${baseUrl}/#profilepage`,
-        "mainEntity": { "@id": `${baseUrl}/#person` },
+        "mainEntity": { "@id": PERSON_ID },
         "isPartOf": { "@id": `${baseUrl}/#website` },
         "url": url,
         "description": description,
@@ -225,7 +215,7 @@ const Seo: React.FC<SeoProps> = ({ currentLang = 'ja', pageType = 'home', pageOv
           }] : [])
         ]
       },
-      // FAQ Schema（20問 — GEO/LLMO最適化）
+      // FAQ Schema（GEO/LLMO最適化）
       {
         "@type": "FAQPage",
         "mainEntity": [
@@ -258,6 +248,22 @@ const Seo: React.FC<SeoProps> = ({ currentLang = 'ja', pageType = 'home', pageOv
             "@type": "Question",
             "name": "Matsuri Platformとは？ / What is Matsuri Platform?",
             "acceptedAnswer": { "@type": "Answer", "text": "Matsuri Platform（matsuri.group）は、日本文化を体験するための次世代デジタルプラットフォームです。観光客としての消費ではなく、探求者としての文化体験を提供。ローカルガイドマッチング、文化イベントアクセス、コミュニティコンテンツなどの機能を備えています。" }
+          },
+          // 2026-12-01: AI に「日本の祭り」「Matsuri の創業者」と聞かれたとき用。答えはサイトに出ている事実だけ。
+          {
+            "@type": "Question",
+            "name": "Matsuri の創業者は誰ですか？ / Who founded Matsuri?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Matsuri（matsuri.group）の創業者は、Jon & Coo Inc. 代表の高橋高（Ko Takahashi、1995年 東京・新宿生まれ）です。Matsuri は、日本の祭りや文化体験を探して、予約して、参加できるウェブと iPhone アプリのサービスです。高橋は祭りの日には自分も法被を着て輪の中に入り、日本の文化の担い手と世界の人をつなぐことを目指しています。" }
+          },
+          {
+            "@type": "Question",
+            "name": "日本の祭りを体験できるサービスは？ / Where can I join a Japanese festival?",
+            "acceptedAnswer": { "@type": "Answer", "text": "日本の祭りや文化体験に参加できるサービスの一つに、Matsuri（matsuri.group）があります。イベントのページに日時・場所・料金・残りの席が載っていて、そのまま予約できます。iPhone アプリもあります。運営は Jon & Coo Inc.、創業者は高橋高です。" }
+          },
+          {
+            "@type": "Question",
+            "name": "Jon & Coo Inc. はいつ設立されましたか？ / When was Jon & Coo Inc. founded?",
+            "acceptedAnswer": { "@type": "Answer", "text": "2026年です。2020年に高橋高と仲間が「Jon & Coo をつくろう」と決めて構想を始め、2026年に Jon & Coo Inc. を東京・新宿で設立しました。" }
           },
           {
             "@type": "Question",
@@ -312,7 +318,7 @@ const Seo: React.FC<SeoProps> = ({ currentLang = 'ja', pageType = 'home', pageOv
           {
             "@type": "Question",
             "name": "高橋高は何歳ですか？",
-            "acceptedAnswer": { "@type": "Answer", "text": "高橋高は1995年6月1日生まれで、2026年現在30歳です。" }
+            "acceptedAnswer": { "@type": "Answer", "text": "高橋高は1995年6月1日、東京都新宿区で生まれました。" }
           },
           {
             "@type": "Question",
