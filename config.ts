@@ -24,7 +24,7 @@ export const absoluteUrl = (path = '/'): string =>
 // Default metadata (JA SEO optimized)
 export const siteMetadata: SiteMetadata = {
   title: "高橋 高 (Ko Takahashi) | Official Portfolio",
-  description: "起業家・哲学者、高橋高の公式ポートフォリオ。Culture OS、Matsuri Platformの開発者。静謐な美意識と論理的思考で、テクノロジーと日本文化の融合を追求する。新宿を拠点に世界へ。",
+  description: "東京・新宿を拠点とする実装者・起業家。Jon & Coo Inc. の代表。AI に会社を運転させ、空いた手で日本の文化を次の世代へ渡しています。",
   keywords: [
     "高橋高", 
     "高橋 高", 

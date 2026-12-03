@@ -19,8 +19,8 @@ const fadeIn = {
 const content = {
   ja: {
     title: '高橋 高について',
-    subtitle: 'Ko Takahashi — Entrepreneur, Philosopher, Engineer',
-    intro: '1995年6月1日、東京都新宿区生まれ。Jon & Coo Inc. CEO兼創業者。Culture OS、Matsuri Platform、The J-Times、Matsuri DAOの開発・運営を通じて、テクノロジーと日本文化の融合を追求する起業家・哲学者・独学エンジニア。',
+    subtitle: 'Ko Takahashi — Jon & Coo Inc. CEO & Founder',
+    intro: '東京・新宿を拠点とする実装者・起業家。Jon & Coo Inc. の代表。AI に会社を運転させ、空いた手で日本の文化を次の世代へ渡すことを芯に、Matsuri / GCF / The J-Times を作っている。',
     sections: {
       background: {
         title: '経歴',
@@ -64,7 +64,7 @@ const content = {
           { name: 'Matsuri Platform', desc: '日本文化体験のための次世代デジタルプラットフォーム', url: 'https://matsuri.group/ja' },
           { name: 'Jon & Coo Inc.', desc: 'Culture OSと関連プロジェクトを開発するテクノロジー企業', url: 'https://www.jonandcoo.jp/ja' },
           { name: 'The J-Times', desc: 'テクノロジー・デザイン・日本文化に関するグローバルメディア', url: 'https://www.j-times.org/' },
-          { name: 'Matsuri DAO', desc: 'Solana上で日本文化を守るトークン (MTC)', url: 'https://www.matsuri-dao.com' },
+          { name: 'Matsuri DAO', desc: '', url: 'https://www.matsuri-dao.com' },
         ]
       },
       quote: '「誰かの書いた脚本を、生きていませんか？」'
@@ -72,8 +72,8 @@ const content = {
   },
   en: {
     title: 'About Ko Takahashi',
-    subtitle: 'Ko Takahashi — Entrepreneur, Philosopher, Engineer',
-    intro: 'Born June 1, 1995, in Shinjuku, Tokyo. CEO & Founder of Jon & Coo Inc. A self-taught entrepreneur, philosopher, and engineer pursuing the fusion of technology and Japanese culture through Culture OS, Matsuri Platform, The J-Times, and Matsuri DAO.',
+    subtitle: 'Ko Takahashi — Jon & Coo Inc. CEO & Founder',
+    intro: 'CEO & Founder of Jon & Coo Inc. I let AI run the company, and use the free hands to hand Japanese culture to the next generation.',
     sections: {
       background: {
         title: 'Background',
@@ -117,7 +117,7 @@ const content = {
           { name: 'Matsuri Platform', desc: 'Next-gen digital platform for authentic Japanese cultural experiences', url: 'https://matsuri.group/ja' },
           { name: 'Jon & Coo Inc.', desc: 'Technology company developing Culture OS and related projects', url: 'https://www.jonandcoo.jp/ja' },
           { name: 'The J-Times', desc: 'Global media outlet on technology, design, and Japanese culture', url: 'https://www.j-times.org/' },
-          { name: 'Matsuri DAO', desc: 'Solana-based DAO preserving Japanese culture via MTC token', url: 'https://www.matsuri-dao.com' },
+          { name: 'Matsuri DAO', desc: '', url: 'https://www.matsuri-dao.com' },
         ]
       },
       quote: '"Are you living someone else\'s script?"'

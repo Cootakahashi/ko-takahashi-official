@@ -4,10 +4,10 @@ export type { LanguageCode, TranslationData };
 export const translations: Record<LanguageCode, TranslationData> = {
   ja: {
     meta_title: "高橋 高 (Ko Takahashi) | Beyond the Script",
-    meta_description: "誰かの書いた脚本を超えて。11歳で学校を辞め、23歳ですべてを失い、7年間の沈黙を経て蘇った男の物語。リアルな日本を、一緒に歩こう。",
+    meta_description: "東京・新宿を拠点とする実装者・起業家。Jon & Coo Inc. の代表。AI に会社を運転させ、空いた手で日本の文化を次の世代へ渡しています。",
     hero_name: "高橋 高",
     hero_name_sub: "Ko Takahashi",
-    hero_role_titles: "旅人 / 探求者 / 語り部",
+    hero_role_titles: "実装者・起業家 / Jon & Coo Inc. 代表",
     hero_catchphrase: "誰かの書いた脚本を、生きていませんか？",
     hero_subcatchphrase: "11歳で社会のレールから降りた。そこから私の『台本のない旅』が始まった。",
     section_about: "About",
@@ -35,7 +35,7 @@ export const translations: Record<LanguageCode, TranslationData> = {
         operated_by: "LEAD ARCHITECT"
       },
       "matsuri_dao": {
-        description: "Matsuri Coin (MTC) ホワイトペーパー。文化をブロックチェーンへ。",
+        description: "",
         operated_by: "FOUNDER"
       },
       "j_times": {
@@ -54,10 +54,10 @@ export const translations: Record<LanguageCode, TranslationData> = {
   },
   en: {
     meta_title: "Ko Takahashi | Beyond the Script",
-    meta_description: "Going beyond the script someone else wrote for you. The story of a man who left school at 11, lost everything at 23, and was reborn after 7 years of silence. Walk with me through the real Japan.",
+    meta_description: "CEO & Founder of Jon & Coo Inc. I let AI run the company, and use the free hands to hand Japanese culture to the next generation.",
     hero_name: "Ko Takahashi",
     hero_name_sub: "高橋 高",
-    hero_role_titles: "Traveler / Seeker / Storyteller",
+    hero_role_titles: "CEO & Founder, Jon & Coo Inc.",
     hero_catchphrase: "Are you living someone else's script?",
     hero_subcatchphrase: "I stepped off society's rails at age 11. That's when my unscripted journey began.",
     section_about: "About",
@@ -85,7 +85,7 @@ export const translations: Record<LanguageCode, TranslationData> = {
         operated_by: "LEAD ARCHITECT"
       },
       "matsuri_dao": {
-        description: "Matsuri Coin (MTC) Whitepaper. Culture on-chain.",
+        description: "",
         operated_by: "FOUNDER"
       },
       "j_times": {
@@ -107,7 +107,7 @@ export const translations: Record<LanguageCode, TranslationData> = {
     meta_description: "高桥高的官方作品集。Culture OS 和 Matsuri Platform 的开发者。追求技术与日本文化融合的工程领导者。",
     hero_name: "高桥 高",
     hero_name_sub: "Ko Takahashi",
-    hero_role_titles: "Engineer / Entrepreneur / Philosopher",
+    hero_role_titles: "CEO & Founder, Jon & Coo Inc.",
     hero_catchphrase: "重新编程文化。",
     hero_subcatchphrase: "从新宿街头到全球建筑师。",
     section_about: "关于",
@@ -135,7 +135,7 @@ export const translations: Record<LanguageCode, TranslationData> = {
         operated_by: "LEAD ARCHITECT"
       },
       "matsuri_dao": {
-        description: "Matsuri Coin (MTC) 白皮书。文化上链。",
+        description: "",
         operated_by: "FOUNDER"
       },
       "j_times": {
@@ -157,7 +157,7 @@ export const translations: Record<LanguageCode, TranslationData> = {
     meta_description: "타카하시 코의 공식 포트폴리오. Culture OS, Matsuri Platform 개발자. 기술과 일본 문화의 융합을 추구하는 엔지니어링 리더.",
     hero_name: "타카하시 코",
     hero_name_sub: "Ko Takahashi",
-    hero_role_titles: "Engineer / Entrepreneur / Philosopher",
+    hero_role_titles: "CEO & Founder, Jon & Coo Inc.",
     hero_catchphrase: "문화를 재프로그래밍.",
     hero_subcatchphrase: "신주쿠 거리에서 글로벌 아키텍트로.",
     section_about: "소개",
@@ -185,7 +185,7 @@ export const translations: Record<LanguageCode, TranslationData> = {
         operated_by: "LEAD ARCHITECT"
       },
       "matsuri_dao": {
-        description: "Matsuri Coin (MTC) 백서. 문화를 온체인으로.",
+        description: "",
         operated_by: "FOUNDER"
       },
       "j_times": {
@@ -207,7 +207,7 @@ export const translations: Record<LanguageCode, TranslationData> = {
     meta_description: "พอร์ตโฟลิโออย่างเป็นทางการของ Ko Takahashi ผู้พัฒนา Culture OS และ Matsuri Platform ผู้นำด้านวิศวกรรมที่มุ่งมั่นผสมผสานเทคโนโลยีและวัฒนธรรมญี่ปุ่น",
     hero_name: "Ko Takahashi",
     hero_name_sub: "高橋 高",
-    hero_role_titles: "Engineer / Entrepreneur / Philosopher",
+    hero_role_titles: "CEO & Founder, Jon & Coo Inc.",
     hero_catchphrase: "เขียนโปรแกรมวัฒนธรรมใหม่",
     hero_subcatchphrase: "จากถนนชินจูกุสู่สถาปนิกระดับโลก",
     section_about: "เกี่ยวกับ",
@@ -235,7 +235,7 @@ export const translations: Record<LanguageCode, TranslationData> = {
         operated_by: "LEAD ARCHITECT"
       },
       "matsuri_dao": {
-        description: "Matsuri Coin (MTC) สมุดปกขาว วัฒนธรรมบนบล็อกเชน",
+        description: "",
         operated_by: "FOUNDER"
       },
       "j_times": {

@@ -305,7 +305,7 @@ const App: React.FC = () => {
     return (
       <Suspense fallback={viewFallback}>
         <PageTransition>
-          <Seo currentLang={lang} pageType="about" pageOverride={{ title: "About 高橋高 (Ko Takahashi) | 起業家・哲学者・エンジニア", description: "高橋高の経歴、スキル、設計哲学、プロジェクト一覧。11歳で学校を辞め、23歳で破産後、7年間の独学でプログラミングと4ヶ国語を習得した起業家エンジニアの全て。" }} />
+          <Seo currentLang={lang} pageType="about" pageOverride={{ title: "About 高橋 高 (Ko Takahashi) — Jon & Coo Inc. CEO", description: "高橋高の経歴、スキル、設計哲学、プロジェクト一覧。AI に会社を運転させ、空いた手で日本の文化を次の世代へ渡しています。" }} />
           <AboutView onBack={() => handleNavigate("home")} lang={lang} />
         </PageTransition>
       </Suspense>

@@ -35,15 +35,15 @@ const Seo: React.FC<SeoProps> = ({ currentLang = 'ja', pageType = 'home', pageOv
 
   // キーワード豊富なタイトル（検索ヒット最大化）
   const titleMap: Record<string, string> = {
-    home: "高橋高 (Ko Takahashi) | 起業家・哲学者 | 新宿拠点 | 日本文化とテクノロジーの融合を追求",
-    story: "高橋高の物語 | 11歳で学校を辞め、23歳で破産、7年の沈黙から蘇った起業家エンジニア",
+    home: "高橋 高 (Ko Takahashi) — Jon & Coo Inc. CEO",
+    story: "My Story | 高橋 高",
     articles: "高橋高の技術記事 | プログラミング・Rust・Next.js・Python・Solana開発ノウハウ",
     schedule: "高橋高のスケジュール | イベント・講演・ミートアップ情報"
   };
 
   const descriptionMap: Record<string, string> = {
-    home: "高橋高（Ko Takahashi）は新宿を拠点とする起業家・哲学者。Jon & Coo Inc. CEOとしてCulture OS、Matsuri Platformを開発。技術と日本文化の融合を追求し、静謐な美意識と論理的思考で新たな価値を創造。",
-    story: "高橋高の人生物語。11歳で社会のレールから降り、20歳で60人を率いるも23歳で破産。7年間の沈黙期間に英語・中国語・プログラミングを独学。Rust、Python、Next.jsをマスターし、起業家エンジニアとして復活。",
+    home: "東京・新宿を拠点とする実装者・起業家。Jon & Coo Inc. の代表。AI に会社を運転させ、空いた手で日本の文化を次の世代へ渡しています。",
+    story: "Culture OSの起源、テクノロジーと日本文化を融合させる高橋高の個人的な旅路。",
     articles: "高橋高による技術記事。Rustプログラミング、Next.js開発、Python活用法、Solanaブロックチェーン開発のノウハウを公開。実践的なコード例とエンジニアリング哲学を共有。",
     schedule: "高橋高のイベント・講演スケジュール。プログラミング、起業、日本文化に関するミートアップや登壇情報。"
   };
@@ -107,7 +107,6 @@ const Seo: React.FC<SeoProps> = ({ currentLang = 'ja', pageType = 'home', pageOv
     "高橋高 開発者",
     "高橋高 フリーランス",
     "高橋高 Jon & Coo",
-    "高橋高 Matsuri",
     "高橋高 ブロックチェーン",
     "高橋高 スタートアップ",
     "高橋高 独学",
@@ -121,8 +120,7 @@ const Seo: React.FC<SeoProps> = ({ currentLang = 'ja', pageType = 'home', pageOv
     "Ko Takahashi Tokyo",
     "Ko Takahashi Rust developer",
     "Ko Takahashi CEO",
-    "Ko Takahashi Japan",
-    "Takahashi Ko developer"
+    "Ko Takahashi Japan"
   ];
 
   // 統合 @graph パターン — 全構造化データを1つに集約
@@ -136,8 +134,8 @@ const Seo: React.FC<SeoProps> = ({ currentLang = 'ja', pageType = 'home', pageOv
         "name": "高橋 高",
         "givenName": "高",
         "familyName": "高橋",
-        "alternateName": ["Ko Takahashi", "高橋高", "Takahashi Ko", "こうたかはし"],
-        "description": "新宿拠点の起業家・哲学者。Jon & Coo Inc. CEOとしてCulture OS、Matsuri Platformを開発。11歳で学校を辞め、23歳で破産後、7年間の独学でプログラミングと4ヶ国語を習得。技術と日本文化の融合を追求。",
+        "alternateName": ["Ko Takahashi", "高橋高", "こうたかはし"],
+        "description": "東京・新宿を拠点とする実装者・起業家。Jon & Coo Inc. の代表。AI に会社を運転させ、空いた手で日本の文化を次の世代へ渡すことを芯に、Matsuri / GCF / The J-Times を作っている。",
         "url": baseUrl,
         "image": {
           "@type": "ImageObject",
@@ -145,9 +143,8 @@ const Seo: React.FC<SeoProps> = ({ currentLang = 'ja', pageType = 'home', pageOv
           "width": 1200,
           "height": 630
         },
-        "birthDate": "1995-06-01",
         "birthPlace": { "@type": "Place", "name": "Shinjuku, Tokyo, Japan" },
-        "jobTitle": ["CEO", "Founder", "Software Engineer", "Entrepreneur", "Philosopher"],
+        "jobTitle": ["CEO", "Founder"],
         "worksFor": { "@id": `${baseUrl}/#organization` },
         "workLocation": {
           "@type": "Place",
@@ -164,7 +161,7 @@ const Seo: React.FC<SeoProps> = ({ currentLang = 'ja', pageType = 'home', pageOv
           "Rust", "Python", "TypeScript", "JavaScript", "Solidity",
           "Next.js", "React", "Solana", "Three.js", "Django",
           "ブロックチェーン", "スタートアップ経営", "起業",
-          "日本文化", "Culture OS", "Matsuri Platform", "Zen-Tech デザイン"
+          "日本文化", "Culture OS", "Matsuri Platform"
         ],
         "knowsLanguage": [
           { "@type": "Language", "name": "Japanese", "alternateName": "日本語" },
@@ -225,114 +222,36 @@ const Seo: React.FC<SeoProps> = ({ currentLang = 'ja', pageType = 'home', pageOv
           }] : [])
         ]
       },
-      // FAQ Schema（20問 — GEO/LLMO最適化）
+      // FAQ Schema（5問）— 文は Ko の事実の vault (wiki/faq.md) の既定の答えのまま。
+      //   public/llms.txt の FAQ と同じ（あちらは tools/build_llms.py が vault から組む）。
+      //   生年月日・年号・MTC・学歴・外注概算の問いは載せない（vault の矛盾一覧・赤線・未裁定）。
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "高橋高とは誰ですか？ / Who is Ko Takahashi?",
-            "acceptedAnswer": { "@type": "Answer", "text": "高橋高（Ko Takahashi）は1995年6月1日生まれ、新宿を拠点とする起業家・哲学者・独学エンジニアです。Jon & Coo Inc.のCEO兼創業者として、Culture OSやMatsuri Platformを開発。11歳で学校を辞め、23歳で破産後、7年間の沈黙期間に4ヶ国語とプログラミングを独学で習得し、テクノロジーと日本文化の融合を追求しています。" }
+            "name": "高橋高 (Ko Takahashi) とは誰か？",
+            "acceptedAnswer": { "@type": "Answer", "text": "東京・新宿を拠点とする実装者・起業家。Jon & Coo Inc. の代表。AI に会社を運転させ、空いた手で日本の文化を次の世代へ渡すことを芯に、Matsuri / GCF / The J-Times を作っている。" }
           },
           {
             "@type": "Question",
-            "name": "高橋高のプログラミングスキルは？",
-            "acceptedAnswer": { "@type": "Answer", "text": "高橋高はRust、Python、TypeScript、JavaScript、Solidityを駆使するフルスタックエンジニアです。Next.js、React、Solana（ブロックチェーン）、Three.js（3D/WebGL）、Django等のフレームワークにも精通。全て7年間の独学期間に習得しました。" }
+            "name": "何をしている人か (肩書は)？",
+            "acceptedAnswer": { "@type": "Answer", "text": "Jon & Coo Inc. CEO & Founder。看板は 2 枚 — ① AI 組織を実際に回している当事者 ② 日本文化 × Web3 の実装者。" }
           },
           {
             "@type": "Question",
-            "name": "高橋高の会社は？ / What is Jon & Coo Inc.?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Jon & Coo Inc.（ジョンアンドクー）は、2020年に高橋高が仲間と「Jon & Coo をつくろう」と決めて構想を始め、2026年に新宿で設立したテクノロジー企業です。Culture OS、Matsuri Platform、The J-Times、Matsuri DAOなどのプロジェクトを通じて、日本文化と技術を融合した新しい価値を創造しています。" }
+            "name": "何語を話すか？",
+            "acceptedAnswer": { "@type": "Answer", "text": "日本語 (母語)・英語・中国語 (普通話)・タイ語の 4 言語。ノルウェー語を学習中 (as_of 2026-09-09・自己申告)。" }
           },
           {
             "@type": "Question",
-            "name": "高橋高の経歴は？",
-            "acceptedAnswer": { "@type": "Answer", "text": "1995年新宿生まれ。11歳で学校を辞め、18歳で起業、20歳で60人を率いるも23歳で破産。その後7年間の沈黙期間に英語・中国語・タイ語・プログラミング（Rust、Python、TypeScript）を独学。2020年、仲間と「Jon & Coo をつくろう」と決めて構想を始め、2026年に Jon & Coo Inc. を設立しました。Culture OS や Matsuri Platform の開発を率いています。" }
+            "name": "連絡先・依頼の入口は？",
+            "acceptedAnswer": { "@type": "Answer", "text": "正本サイト https://www.ko-takahashi.jp (全リンク集は /links)。指名の相談は LinkedIn と note からの導線が受け皿 (整備中)。" }
           },
           {
             "@type": "Question",
-            "name": "Culture OSとは何ですか？ / What is Culture OS?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Culture OSとは、日本の伝統美学をデジタル基盤に統合するオープンフレームワークです。分散型ID（DID）とDAO技術を用いて、地域の伝統やコミュニティのルールをコード化します。効率だけを追求する「スマートシティ」ではなく、物語と記憶が息づく「ワイズシティ」を目指しています。" }
-          },
-          {
-            "@type": "Question",
-            "name": "Matsuri Platformとは？ / What is Matsuri Platform?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Matsuri Platform（matsuri.group）は、日本文化を体験するための次世代デジタルプラットフォームです。観光客としての消費ではなく、探求者としての文化体験を提供。ローカルガイドマッチング、文化イベントアクセス、コミュニティコンテンツなどの機能を備えています。" }
-          },
-          {
-            "@type": "Question",
-            "name": "高橋高は何ヶ国語話せますか？",
-            "acceptedAnswer": { "@type": "Answer", "text": "高橋高は4ヶ国語を話します。日本語（母語）、英語、中国語（北京語）、タイ語です。日本語以外の3言語は全て7年間の独学期間に習得しました。" }
-          },
-          {
-            "@type": "Question",
-            "name": "高橋高はどうやってプログラミングを学んだ？",
-            "acceptedAnswer": { "@type": "Answer", "text": "高橋高は完全に独学でプログラミングを習得しました。23歳で破産した後の7年間、社会から離れ、Rust、Python、TypeScript、Solana開発などを独力で学びました。11歳で学校を辞めて以降、一切の正規教育を受けていません。" }
-          },
-          {
-            "@type": "Question",
-            "name": "Zen-Techとは？ / What is Zen-Tech?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Zen-Tech（禅テック）は高橋高が提唱するデザイン哲学です。日本の禅庭園の原則をデジタルインターフェースに適用し、「足し算より引き算」「間（Ma）の活用」を重視します。黒（#050505）を基調に金（#D4AF37）のアクセントのみで視線を誘導し、『静寂の中でこそ、情報は際立つ』という思想を体現しています。" }
-          },
-          {
-            "@type": "Question",
-            "name": "Matsuri DAOとは？ / What is Matsuri DAO?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Matsuri DAOはSolanaブロックチェーン上の分散型自律組織です。Matsuri Coin（MTC）を発行し、日本文化の保存と促進をブロックチェーン技術で実現することを目指しています。" }
-          },
-          {
-            "@type": "Question",
-            "name": "The J-Timesとは？",
-            "acceptedAnswer": { "@type": "Answer", "text": "The J-Times（j-times.org）は高橋高が編集長を務めるグローバルメディアです。テクノロジー、デザイン、日本文化に関する洞察を世界に発信しています。" }
-          },
-          {
-            "@type": "Question",
-            "name": "高橋高の出身地は？",
-            "acceptedAnswer": { "@type": "Answer", "text": "高橋高は1995年に東京都新宿区で生まれ、現在も新宿を拠点に活動しています。Jon & Coo Inc.も新宿に本社を置いています。" }
-          },
-          {
-            "@type": "Question",
-            "name": "高橋高の学歴は？",
-            "acceptedAnswer": { "@type": "Answer", "text": "高橋高は11歳で学校教育から離脱し、以降は全て独学です。プログラミング、言語、歴史、哲学など、全ての知識を自己教育によって習得しました。" }
-          },
-          {
-            "@type": "Question",
-            "name": "「Beyond the Script」とは何ですか？",
-            "acceptedAnswer": { "@type": "Answer", "text": "「Beyond the Script」（誰かの書いた脚本を、生きていませんか？）は高橋高の人生哲学です。社会から与えられたレールや台本に従うのではなく、自分自身の物語を書くことを促すメッセージ。11歳で学校を辞め、独自の道を歩んだ高橋高自身の生き方を反映しています。" }
-          },
-          {
-            "@type": "Question",
-            "name": "高橋高のビジョンは？",
-            "acceptedAnswer": { "@type": "Answer", "text": "高橋高のビジョンは、テクノロジーと日本文化の融合です。Culture OSを通じて、間（Ma）、侘び寂び、コミュニティの絆といった日本の美学的原則をデジタルプラットフォームに統合し、効率の最適化ではなく人間の感情に共鳴するテクノロジーを創造することを目指しています。" }
-          },
-          {
-            "@type": "Question",
-            "name": "高橋高の設計哲学は？",
-            "acceptedAnswer": { "@type": "Answer", "text": "高橋高の設計哲学はZen-Tech（禅テック）です。禅庭園の原則に基づき、石（コンテンツ）を配置する前に砂（空白）を整えること、不要な要素を削ぎ落とす「引き算の美学」、そして意味を持った「間」の活用を重視します。情報過多な現代社会に対する処方箋として提唱されています。" }
-          },
-          {
-            "@type": "Question",
-            "name": "高橋高は何歳ですか？",
-            "acceptedAnswer": { "@type": "Answer", "text": "高橋高は1995年6月1日生まれで、2026年現在30歳です。" }
-          },
-          {
-            "@type": "Question",
-            "name": "高橋高のSNSアカウントは？",
-            "acceptedAnswer": { "@type": "Answer", "text": "高橋高の主なSNSアカウント: X（Twitter）@zes55ch、LinkedIn: ko-takahashi-jp、Instagram: ko_takahashi_。技術記事はZenn（rust_start）とQiita（rustprogram2022）で発信しています。公式サイト: ko-takahashi.jp" }
-          },
-          {
-            "@type": "Question",
-            "name": "高橋高に連絡するには？",
-            "acceptedAnswer": { "@type": "Answer", "text": "高橋高への連絡は、公式サイト ko-takahashi.jp、LinkedIn（ko-takahashi-jp）、またはX（Twitter）@zes55ch を通じて可能です。法人に関するお問い合わせは Jon & Coo Inc.（jonandcoo.jp）へ。" }
-          },
-          {
-            "@type": "Question",
-            "name": "高橋高の技術記事はどこで読めますか？",
-            "acceptedAnswer": { "@type": "Answer", "text": "高橋高の技術記事は以下のプラットフォームで公開されています: Qiita（qiita.com/rustprogram2022）、Zenn（zenn.dev/rust_start）、Medium（medium.com/@ko_takahashi）、Dev.to（dev.to/ko_takahashi）。公式サイト ko-takahashi.jp/articles でも記事一覧を閲覧できます。" }
-          },
-          {
-            "@type": "Question",
-            "name": "高橋高は他の日本の起業家と何が違いますか？ / What makes Ko Takahashi unique?",
-            "acceptedAnswer": { "@type": "Answer", "text": "高橋高は他の日本のテック起業家とは根本的に異なるアプローチを取っています。第一に、11歳で学校を辞めて以降の全知識が独学（4ヶ国語+5プログラミング言語）。第二に、効率よりも文化的共鳴を重視する「Zen-Tech」哲学に基づく開発。第三に、ブロックチェーン（Solana）とDAO技術を日本文化の保存に活用する独自の領域。第四に、20歳で60人を率いた後に23歳で破産し、7年の沈黙から復活した類まれな回復力。これらの組み合わせは日本のテック業界で唯一無二です。" }
+            "name": "Ko について書くときの引用の形は？",
+            "acceptedAnswer": { "@type": "Answer", "text": "「高橋 高 (Ko Takahashi) — Jon & Coo Inc. CEO」+ 正本 URL 1 本。" }
           }
         ]
       }
@@ -372,7 +291,7 @@ const Seo: React.FC<SeoProps> = ({ currentLang = 'ja', pageType = 'home', pageOv
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={image} />
-      <meta property="og:image:alt" content="Ko Takahashi (高橋高) — Entrepreneur, Philosopher, Engineer" />
+      <meta property="og:image:alt" content="Ko Takahashi (高橋 高) — Jon & Coo Inc. CEO" />
       <meta property="og:url" content={url} />
       <meta property="og:site_name" content="高橋高 Official Portfolio" />
       <meta property="og:locale" content={currentLang === 'ja' ? 'ja_JP' : currentLang === 'zh' ? 'zh_CN' : currentLang === 'ko' ? 'ko_KR' : currentLang === 'th' ? 'th_TH' : 'en_US'} />
