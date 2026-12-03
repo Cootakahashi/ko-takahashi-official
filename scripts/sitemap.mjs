@@ -31,6 +31,8 @@ import {
   articleRoute,
 } from '../lib/siteMeta.mjs';
 
+import { staticPathFor, SPA_FALLBACK, listedFiles, auditRouting } from './static-routes.mjs';
+
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 // prerender.mjs が従来どおり import できるよう、そのまま再輸出する。
@@ -113,7 +115,7 @@ export function buildSitemap() {
 
 
 /**
- * 🔴 vercel.json の言語 rewrite が実測表とズレていないか検査する。
+ * 🔴 vercel.json の rewrites が、全ページをそれぞれの静的 HTML へ届けるかを検査する。
  *
  * `vercel.json` は Vercel が **ビルド前に** 読むため、この表から自動生成できない。
  * つまり手で書いた rewrite と `LANG_AVAILABILITY` は、放っておくと必ずズレる。
@@ -121,30 +123,32 @@ export function buildSitemap() {
  * （sitemap と hreflang は正しいままなので、外からは気づけない）。
  *
  * だからビルドを止める。静かに壊れるより、うるさく落ちる方がいい。
+ *
+ * 見るのは「rewrite の行があるか」ではなく「その URL を要求したら、どのファイルが返るか」
+ * （scripts/static-routes.mjs が Vercel と同じ順で読む）。ここは生成の前に走るので、
+ * 「置かれるはずのファイルが在るとしたら」で確かめる。実物での確かめは seo-guard.mjs が最後にする。
+ * 記事は `/articles/:slug` の型で受けているので、記事を足しても vercel.json は触らなくてよい。
  */
 export function checkVercelRewrites() {
   const vercelPath = join(__dirname, '..', 'vercel.json');
   if (!existsSync(vercelPath)) return;
   const cfg = JSON.parse(readFileSync(vercelPath, 'utf-8'));
-  const declared = new Set(
-    (cfg.rewrites || [])
-      .filter((r) => Array.isArray(r.has) && r.has.some((h) => h.key === 'lang'))
-      .map((r) => `${r.source}|${r.has.find((h) => h.key === 'lang').value}`)
-  );
-  const needed = new Set(
-    allPagePairs()
-      .filter(({ lang }) => lang !== DEFAULT_LANG)
-      .map(({ route, lang }) => `${route}|${lang}`)
-  );
-  const missing = [...needed].filter((k) => !declared.has(k));
-  const extra = [...declared].filter((k) => !needed.has(k));
-  if (missing.length || extra.length) {
-    const fmt = (k) => { const [r, l] = k.split('|'); return `${r}?lang=${l}`; };
+  const pairs = allPagePairs();
+  const planned = listedFiles([...pairs.map(({ route, lang }) => staticPathFor(route, lang)), SPA_FALLBACK]);
+  const problems = auditRouting(cfg, pairs, planned);
+
+  // 実在しない言語版を名指しする rewrite は、先が作られないので害は無いが、表とのズレの印。
+  const known = new Set(pairs.map(({ route, lang }) => `${route}|${lang}`));
+  for (const r of cfg.rewrites || []) {
+    const lang = (r.has || []).find((h) => h.type === 'query' && h.key === 'lang')?.value;
+    if (typeof lang !== 'string' || /[:(]/.test(r.source) || !/^[a-z-]+$/i.test(lang)) continue;
+    if (!known.has(`${r.source}|${lang}`)) problems.push(`${r.source}?lang=${lang} の rewrite があるが、その言語版は実在しない（余分）`);
+  }
+  if (problems.length) {
     throw new Error(
-      'vercel.json の言語 rewrite が lib/siteMeta.mjs の表と一致していません。\n' +
-        (missing.length ? `  足りない: ${missing.map(fmt).join(', ')}\n` : '') +
-        (extra.length ? `  余分:     ${extra.map(fmt).join(', ')}\n` : '') +
-        '  → vercel.json の rewrites を直してください（総受けの /(.*) より前に置くこと）。'
+      'vercel.json の rewrites が、静的 HTML の置き場所（scripts/static-routes.mjs）と合っていません。\n' +
+        problems.map((p) => `  - ${p}`).join('\n') +
+        '\n  → vercel.json の rewrites を直してください（総受けの /(.*) は最後に置くこと）。'
     );
   }
 }

@@ -44,9 +44,13 @@ const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({ post, meta, onBac
     },
     "datePublished": dateISO,
     "dateModified": dateISO,
+    // 記事自身の URL（canonical と同じ）。以前は一覧の /articles を指しており、
+    // 全記事が「一覧ページの主題」だと申告していた。scripts/prerender.mjs の静的 JSON-LD と揃える。
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `${SITE_URL}/articles`
+      "@id": meta?.slug
+        ? `${SITE_URL}/articles/${meta.slug}${lang === 'ja' ? '' : `?lang=${lang}`}`
+        : `${SITE_URL}/articles`
     },
     "inLanguage": lang,
     "keywords": meta?.tags?.join(', ') || ''

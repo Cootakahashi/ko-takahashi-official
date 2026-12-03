@@ -2,6 +2,22 @@
 
 All notable changes to www.ko-takahashi.jp are documented here.
 
+## [Unreleased] - 2026-12-04
+
+### Added
+- 最初の HTML をページごとに書き出す（`scripts/prerender.mjs`・依存なし）。これまではどの URL にも同じ空の 1 枚（`<div id="root"></div>`）が返り、題・説明・canonical・本文は JS が描くまで無かった。sitemap に載る 23 ページすべてに、題・description・canonical・hreflang・og:* を、記事には本文と Article の JSON-LD、`/articles` には一覧を入れる。文言は既存の出どころ（`components/Seo.tsx` ほか・`public/data/*.json`）から読み、新しくは作らない。
+- フィード: `/rss.xml`（RSS 2.0）と `/feed.json`（JSON Feed 1.1）。`scripts/feed.mjs` が `public/data/articles.json` と `blog_posts.json` から作る（日本語）。各ページの `<head>` から案内する。
+- `npm run preview` は `scripts/serve-static.mjs`（`vercel.json` の rewrites / headers と同じ読み方で dist を配る）。`npm run check:live <配信元>` は、配信された最初の HTML を JS なしで取りに行って確かめる。
+- SEO Guard に静的 HTML（P1〜P5）とフィード（F1〜F3）の検査を追加。
+
+### Changed
+- 静的 HTML は公開 URL と同じパスには置かず、すべて `dist/_lang/<言語>/…` に置いて `vercel.json` の rewrites で配る（Vercel はファイルを rewrites より先に返すため、同じパスに置くと `?lang=en` に日本語が返る）。どれにも当たらない要求には、vite が作った index.html そのままの `dist/200.html` を返す。置き場所の定義は `scripts/static-routes.mjs`。この配り方は `cleanUrls` / `trailingSlash` が未設定（既定）であることが前提で、設定されたら SEO Guard がビルドを止める。
+- `vercel.json`: 記事の rewrite を 1 本ずつ書くのをやめ、`/articles/:slug` の型で受ける（記事を足しても `vercel.json` は触らなくてよい）。
+- ビルド: `vite build → sitemap → prerender → feed → seo-guard`。`npm run build:prerender` は `npm run build` の別名（Puppeteer は使わなくなった）。
+
+### Fixed
+- 記事の Article JSON-LD の `mainEntityOfPage` が、全記事で一覧の `/articles` を指していた。その記事自身の URL にした（静的 HTML と `components/ArticleDetailView.tsx` の両方）。
+
 ## [Unreleased] - 2026-09-16
 
 ### Fixed
