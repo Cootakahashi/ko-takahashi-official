@@ -58,13 +58,13 @@ const linksPageSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "高橋高 (Ko Takahashi) — Official Links",
-  "description": "All official links and profiles for Ko Takahashi (高橋高). CEO & Founder of Jon & Coo Inc. Entrepreneur, philosopher, and self-taught engineer based in Shinjuku, Tokyo.",
+  "description": "All official links and profiles for Ko Takahashi (高橋高). CEO & Founder of Jon & Coo Inc.",
   "url": `${SITE_URL}/links`,
   "mainEntity": {
     "@type": "Person",
     "@id": `${SITE_URL}/#person`,
     "name": "高橋 高",
-    "alternateName": ["Ko Takahashi", "Takahashi Ko"],
+    "alternateName": ["Ko Takahashi"],
     "sameAs": [
       ...socialLinks.map(l => l.url),
       ...companyLinks.map(l => l.url),
@@ -212,7 +212,7 @@ const LinksView: React.FC<LinksViewProps> = ({ onBack }) => {
       {/* Hidden SEO content for crawlers */}
       <div className="sr-only">
         <h2>高橋高の全公式リンク / All Official Links for Ko Takahashi</h2>
-        <p>高橋高（Ko Takahashi）は新宿拠点の起業家・哲学者・エンジニア。Jon & Coo Inc. CEO。</p>
+        <p>高橋 高（Ko Takahashi）は東京・新宿を拠点とする実装者・起業家。Jon & Coo Inc. CEO。</p>
         <p>Ko Takahashi is a Japanese entrepreneur based in Shinjuku, Tokyo. CEO of Jon & Coo Inc.</p>
         <ul>
           {[...companyLinks, ...socialLinks].map(l => (

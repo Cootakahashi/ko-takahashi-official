@@ -2,7 +2,14 @@
 
 All notable changes to www.ko-takahashi.jp are documented here.
 
-## [Unreleased] - 2026-12-04
+## [Unreleased] - 2026-12-06
+
+### Changed — プロフィールを本人の事実の vault に揃える
+- `public/llms.txt`・`public/llms-full.txt` を、本人の事実の vault（`~/Ko/my_memory`）から `tools/build_llms.py` が組んだ物に置き換えた（「Last updated: 2026-03」→「2026-12-06」）。年齢の固定値・生年月日・食い違う年号・MTC と Matsuri DAO の説明・旧い肩書（哲学者・Zen-Tech・Culture OS Architect）は載せない。読みが未裁定の用語（御師）は読み仮名を付けない。1 行ごとの出典（vault の頁・行・as_of）は vault 側の `_build/llms.sources.json`。
+- 題・説明・肩書の文字列を 2026-08-28 の立ち位置（「AI に会社を運転させ、空いた手で日本の文化を次の世代へ渡す」）へ: `index.html` の `<title>` と noscript、`components/Seo.tsx` の titleMap / descriptionMap / Person / FAQ（20 問 → vault の既定の答え 5 問）/ og:image:alt、`App.tsx` の /about、`components/LinksView.tsx`、`components/AboutView.tsx` の subtitle と intro、`config.ts`、`i18n.ts` の meta_description と hero_role_titles、`metadata.json`、`public/manifest.json`、`public/humans.txt`。
+- noscript から「設計哲学: Zen-Tech」の節・Culture OS と Matsuri DAO の項・「独自性」の節（誇張を含む）を外し、引用できる 1 文（vault の現行の 4 文）に置き換えた。経歴の 1 文（年号を伴わない形）は載せていない（本人の判断待ち。noscript・llms・FAQ のどれにも出さない。載せると決まったら `tools/build_llms.py` の `INCLUDE_BACKGROUND` を True にして作り直す）。
+- Matsuri DAO の説明文（`i18n.ts` の 5 言語・`components/AboutView.tsx`）を空にした（カードとリンクは残す）。JSON-LD の `birthDate`・`jobTitle` の Philosopher・`alternateName` の Takahashi Ko（`components/LinksView.tsx`）・keywords の「高橋高 Matsuri」と「Takahashi Ko developer」（`components/Seo.tsx`）を外した。
+- 構成・部品・ルーティング・見た目は変えていない（文字列だけ）。本文に残っているものは `docs/12-known-issues.md` ISSUE-019。
 
 ### Added
 - 最初の HTML をページごとに書き出す（`scripts/prerender.mjs`・依存なし）。これまではどの URL にも同じ空の 1 枚（`<div id="root"></div>`）が返り、題・説明・canonical・本文は JS が描くまで無かった。sitemap に載る 23 ページすべてに、題・description・canonical・hreflang・og:* を、記事には本文と Article の JSON-LD、`/articles` には一覧を入れる。文言は既存の出どころ（`components/Seo.tsx` ほか・`public/data/*.json`）から読み、新しくは作らない。

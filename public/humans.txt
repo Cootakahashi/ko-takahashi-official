@@ -7,13 +7,13 @@ Twitter: @zes55ch
 LinkedIn: ko-takahashi-jp
 
 /* SITE */
-Last update: 2026-03
+Last update: 2026-12-04
 Language: Japanese, English, Chinese, Korean, Thai
 Standards: HTML5, CSS3, ECMAScript 2022
 Frameworks: React 18, Vite, TailwindCSS, Three.js, Framer Motion
 Type system: TypeScript (strict mode)
 Schema: Schema.org JSON-LD (@graph pattern)
-AI optimization: llms.txt, llms-full.txt, FAQPage (20 questions)
+AI optimization: llms.txt, llms-full.txt, FAQPage (5 questions)
 Hosting: Vercel
 Domain: ko-takahashi.jp
 

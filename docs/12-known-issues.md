@@ -49,6 +49,12 @@
 - **LinkedIn**: `YOUR_CUSTOM_ID_HERE`（未設定）
 - **サイトURL**: Vercel URL使用
 - **対策**: 正しいURL に修正
+- **状況（2026-12-06）**: `public/llms.txt` と `public/llms-full.txt` は手で書かず、本人の事実の vault（`~/Ko/my_memory`）から `tools/build_llms.py` が組んだ物を置くようにした。置いた物が今の vault と同じかと、書かないもの（MTC・トークン・DAO・年齢・年号・旧い肩書）が入っていないかは、このリポのルートで `python3 ~/Ko/my_memory/tools/build_llms.py --check public/llms.txt public/llms-full.txt`（vault の道具をこのリポから呼ぶ）が見る。記事 1 本ずつの URL は載せていない（`scripts/sitemap.mjs` が「未掲載の記事 6 本」と警告する。載せ方は未決）
+
+### ISSUE-019: 本文に旧い肩書・年号・MTC が残っている（2026-12-04）
+- **症状**: 題・説明・肩書の文字列と noscript・llms は vault の今の立ち位置（2026-08-28）に揃えたが、次は本文なので手を付けていない — `components/AboutView.tsx` の年表（1995・2018「7年間の沈黙」ほか）と「設計哲学: Zen-Tech」の節、`components/CultureOSShowcase.tsx`（Matsuri Coin (MTC)）、`components/HybridBentoGrid.tsx`（沈黙・7年間）、`components/StoryView.tsx`、`index.tsx` のコンソールの帯、`components/Seo.tsx` の Organization（foundingDate 2026・2020 年の構想）と `sameAs` の matsuri-dao.com、`config.ts` の socialLinks（Qiita・Dev.to）、記事の本文と一覧（`public/data/*.json`）
+- **影響**: JS が動く読み手と記事の読み手には、旧い肩書・年号・MTC の説明がまだ見える
+- **対策**: 本人の判断待ち（年号は vault の矛盾一覧 X-03・D-10、MTC は D-09、Qiita は D-12）。決まったら文字列だけ差し替える
 
 ---
 
