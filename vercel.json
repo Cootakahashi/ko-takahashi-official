@@ -76,6 +76,32 @@
           "value": "application/xml; charset=utf-8"
         }
       ]
+    },
+    {
+      "source": "/rss\\.xml",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/rss+xml; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/feed\\.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/feed+json; charset=utf-8"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -124,6 +150,10 @@
       "destination": "/_lang/th/index.html"
     },
     {
+      "source": "/",
+      "destination": "/_lang/ja/index.html"
+    },
+    {
       "source": "/about",
       "has": [
         {
@@ -135,62 +165,27 @@
       "destination": "/_lang/en/about/index.html"
     },
     {
-      "source": "/articles/the-philosophy-of-jon-coo-inc-why-culture-os-now",
-      "has": [
-        {
-          "type": "query",
-          "key": "lang",
-          "value": "en"
-        }
-      ],
-      "destination": "/_lang/en/articles/the-philosophy-of-jon-coo-inc-why-culture-os-now/index.html"
+      "source": "/about",
+      "destination": "/_lang/ja/about/index.html"
     },
     {
-      "source": "/articles/designing-silence-in-the-digital-age",
-      "has": [
-        {
-          "type": "query",
-          "key": "lang",
-          "value": "en"
-        }
-      ],
-      "destination": "/_lang/en/articles/designing-silence-in-the-digital-age/index.html"
+      "source": "/story",
+      "destination": "/_lang/ja/story/index.html"
     },
     {
-      "source": "/articles/7-years-of-self-teaching-the-road-to-rebirth",
-      "has": [
-        {
-          "type": "query",
-          "key": "lang",
-          "value": "en"
-        }
-      ],
-      "destination": "/_lang/en/articles/7-years-of-self-teaching-the-road-to-rebirth/index.html"
+      "source": "/schedule",
+      "destination": "/_lang/ja/schedule/index.html"
     },
     {
-      "source": "/articles/matsuri-platform-experience-japan-as-an-explorer",
-      "has": [
-        {
-          "type": "query",
-          "key": "lang",
-          "value": "en"
-        }
-      ],
-      "destination": "/_lang/en/articles/matsuri-platform-experience-japan-as-an-explorer/index.html"
+      "source": "/articles",
+      "destination": "/_lang/ja/articles/index.html"
     },
     {
-      "source": "/articles/why-i-left-school-at-11-and-what-i-learned",
-      "has": [
-        {
-          "type": "query",
-          "key": "lang",
-          "value": "en"
-        }
-      ],
-      "destination": "/_lang/en/articles/why-i-left-school-at-11-and-what-i-learned/index.html"
+      "source": "/links",
+      "destination": "/_lang/ja/links/index.html"
     },
     {
-      "source": "/articles/living-as-an-ai-architect-from-being-used-by-ai-to",
+      "source": "/articles/:slug",
       "has": [
         {
           "type": "query",
@@ -198,11 +193,15 @@
           "value": "en"
         }
       ],
-      "destination": "/_lang/en/articles/living-as-an-ai-architect-from-being-used-by-ai-to/index.html"
+      "destination": "/_lang/en/articles/:slug/index.html"
+    },
+    {
+      "source": "/articles/:slug",
+      "destination": "/_lang/ja/articles/:slug/index.html"
     },
     {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/200.html"
     }
   ]
 }

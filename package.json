@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/sitemap.mjs && node scripts/seo-guard.mjs",
-    "build:prerender": "vite build && node scripts/prerender.mjs",
-    "preview": "vite preview",
+    "build": "vite build && node scripts/sitemap.mjs && node scripts/prerender.mjs && node scripts/feed.mjs && node scripts/seo-guard.mjs",
+    "build:prerender": "npm run build",
+    "preview": "node scripts/serve-static.mjs",
+    "check:live": "node scripts/check-live.mjs",
     "seo:guard": "node scripts/seo-guard.mjs",
     "seo:guard:selftest": "node scripts/seo-guard.mjs --self-test"
   },
