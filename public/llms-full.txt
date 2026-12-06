@@ -3,7 +3,7 @@
 > I let AI run the company, and use the free hands to hand Japanese culture to the next generation.
 > AI に会社を運転させ、空いた手で日本の文化を次の世代へ渡す。
 
-Last updated: 2026-12-04
+Last updated: 2026-12-06
 Canonical URL: https://www.ko-takahashi.jp
 This file is generated from the fact vault Ko Takahashi keeps about himself. Facts that are not settled there are left out, not guessed.
 Short version: https://www.ko-takahashi.jp/llms.txt
@@ -74,7 +74,7 @@ Short version: https://www.ko-takahashi.jp/llms.txt
 - 産霊 (むすひ): 結ぶことで生まれる、という考え方。価値はコードではなく結び目にある
 - 結 (ゆい): 集落が労力を融通し合う相互扶助。デジタル化の対象
 - 講 (こう): 目的を同じくする人の集まり (頼母子講・伊勢講)。GCF Platinum = 講元
-- 御師 (おし): 伊勢講で参拝者を迎え案内した人。GCF Gold = 現代の御師
+- 御師: 伊勢講で参拝者を迎え案内した人。GCF Gold = 現代の御師
 
 ## Working terms
 - 二柱体制: Mac 2 台に AI を常駐させ、会社の仕事を分担して回している構成
@@ -98,5 +98,5 @@ Short version: https://www.ko-takahashi.jp/llms.txt
 - wiki/projects.md (as of 2026-09-08)
 - wiki/faq.md (as of 2026-09-17)
 - wiki/glossary.md (as of 2026-09-09)
-- wiki/contradictions.md (as of 2026-12-04)
+- wiki/contradictions.md (as of 2026-12-06)
 - wiki/decisions.md (as of 2026-12-04)
